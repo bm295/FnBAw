@@ -1,0 +1,4 @@
+# Offline order sync MVP
+Open Orders while online to cache menu. Disconnect network, create orders, reconnect; pending records retry every 15 seconds while the app is running. IndexedDB commits before confirmation. UUID unique index prevents duplicates even across concurrent requests; same UUID with changed payload returns 409. Blocked records remain visible. Apply EF migration before deployment.
+Scope: create-only, single browser profile, trusted POS price snapshots, no payments, inventory mutation, outbox, background sync or offline cold-start app shell. Do not expose this API to untrusted clients without authentication and server-side price authorization.
+Manual verification: cache menu, disconnect, create ten orders, reconnect, verify dashboard totals; replay same request twice and verify one row; change payload with same UUID and expect 409.

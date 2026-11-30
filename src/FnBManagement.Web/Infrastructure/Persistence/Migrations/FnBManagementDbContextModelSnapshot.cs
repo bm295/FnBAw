@@ -94,6 +94,10 @@ partial class FnBManagementDbContextModelSnapshot : ModelSnapshot
 
                 NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                b.Property<Guid?>("ClientOrderId").HasColumnType("uuid");
+                b.Property<string>("SyncHash").HasColumnType("text");
+                b.HasIndex("ClientOrderId").IsUnique();
+
                 b.Property<DateTime>("OrderedAtUtc")
                     .HasColumnType("timestamp with time zone");
 

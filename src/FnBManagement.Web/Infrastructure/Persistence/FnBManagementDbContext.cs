@@ -48,6 +48,7 @@ public class FnBManagementDbContext : DbContext
             entity.Property(order => order.Id).ValueGeneratedOnAdd();
             entity.Property(order => order.OrderedAtUtc).IsRequired();
             entity.Ignore(order => order.Total);
+            entity.HasIndex(order => order.ClientOrderId).IsUnique();
 
             entity.OwnsMany(order => order.Lines, line =>
             {

@@ -20,6 +20,7 @@ builder.Services.AddScoped<IMenuIndexService, MenuIndexService>();
 builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
 builder.Services.AddScoped<IInventoryIndexService, InventoryIndexService>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IOrderSyncRepository, OrderSyncRepository>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 var app = builder.Build();
