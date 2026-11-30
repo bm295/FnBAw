@@ -5,6 +5,8 @@ namespace FnBManagement.Web.Domain.Entities;
 public class Order
 {
     public int Id { get; init; }
+    public Guid? ClientOrderId { get; init; }
+    public string? SyncHash { get; init; }
 
     [Display(Name = "Order time")]
     [Required(ErrorMessage = "Order time is required.")]
